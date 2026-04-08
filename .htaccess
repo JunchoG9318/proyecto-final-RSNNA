@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Evitar que afecte a archivos o directorios existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Regla para el panel ICBF: convierte "panel-icbf" en la ruta real
+RewriteRule ^panel-icbf$ views/modules/ICBF/panel_icbf.php [L]
+
+# Regla genérica para otras páginas (opcional)
+# Ejemplo: /mi-pagina  ->  views/modules/ICBF/mi-pagina.php
+# RewriteRule ^([a-zA-Z0-9_-]+)$ views/modules/ICBF/$1.php [L]
+
+# Opcional: eliminar la extensión .php de cualquier página
+# (solo si quieres que /inicio redirija a inicio.php)
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L]

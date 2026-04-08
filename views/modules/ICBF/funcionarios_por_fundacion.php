@@ -1,5 +1,5 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+define("BASE_URL", "http://localhost/RSNNA/");
 session_start();
 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['usuario_tipo'] != 'icbf') {

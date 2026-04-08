@@ -1,5 +1,7 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
@@ -52,10 +54,10 @@ include("../../../header.php");
             <i class="bi bi-file-text me-2"></i>Detalle del Registro Familiar
         </h2>
         <div>
-            <a href="listado_registros_familiares.php" class="btn btn-outline-success me-2">
+            <a href="<?php echo BASE_URL; ?>views/modules/Familias/listado_registros_familiares.php" class="btn btn-outline-success me-2">
                 <i class="bi bi-list me-2"></i>Ver Listado
             </a>
-            <a href="panel_familia.php" class="btn btn-outline-secondary">
+            <a href="<?php echo BASE_URL; ?>views/modules/Familias/panel_familia.php" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-2"></i>Volver al Panel
             </a>
         </div>

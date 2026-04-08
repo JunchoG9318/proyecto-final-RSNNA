@@ -1,5 +1,7 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 ?>
 <?php
 connection_status();

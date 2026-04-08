@@ -1,6 +1,8 @@
 <?php
 session_start();
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 
 require_once("../../../config/conexion.php");
 

@@ -2,134 +2,130 @@
 
 class Controlador
 {
-    // Cargar plantilla principal
+    /**
+     * Carga la plantilla principal (template.php)
+     */
     public function cargarTemplate()
     {
         $templatePath = __DIR__ . '/../template.php';
         if (file_exists($templatePath)) {
             include $templatePath;
+        } else {
+            // Podrías lanzar una excepción o mostrar un error controlado
+            die('Error: No se encuentra la plantilla principal.');
         }
     }
 
-    // Método para gestionar los enlaces
+    /**
+     * Gestiona los enlaces (páginas) solicitados vía GET
+     */
     public function enlacesPaginasControlador()
     {
-        // Obtener parámetros
-        $enlace = isset($_GET['action']) ? $_GET['action'] : 'inicio';
-        $carpeta = isset($_GET['dato']) ? $_GET['dato'] : null;
+        // Limpiar y validar parámetros de entrada
+        $accion = isset($_GET['action']) ? trim($_GET['action']) : 'inicio';
+        $carpeta = isset($_GET['dato']) ? trim($_GET['dato']) : null;
 
-        // Verificar si es una acción de traslado (manejo especial)
-        $accionesTraslado = ['traslado_form', 'procesar_traslado', 'ver_traslados', 'obtener_internos_ajax'];
-        
-        if (in_array($enlace, $accionesTraslado)) {
-            $this->manejadorTraslados($enlace);
-            return;
+        // Prevenir directory traversal eliminando caracteres peligrosos
+        $accion = preg_replace('/[^a-zA-Z0-9_\-]/', '', $accion);
+        if ($carpeta) {
+            $carpeta = preg_replace('/[^a-zA-Z0-9_\-]/', '', $carpeta);
         }
 
-        // Para las demás acciones, usar el modelo existente
+        // Intentar con el modelo de enlaces
         try {
-            // Instanciar modelo (verificar que existe la clase)
+            // Incluir el modelo si existe
+            $modeloPath = __DIR__ . '/EnlacesPaginasModelo.php';
+            if (file_exists($modeloPath)) {
+                require_once $modeloPath;
+            }
+
             if (class_exists('EnlacesPaginasModelo')) {
                 $modelo = new EnlacesPaginasModelo();
-                // Obtener ruta desde el modelo
-                $rutaVista = $modelo->enlacesPaginas($enlace, $carpeta);
-                
-                // Construir ruta completa
-                $rutaCompleta = __DIR__ . '/../../' . $rutaVista;
-                
-                // Limpiar posibles duplicados en la ruta
-                $rutaCompleta = str_replace('//', '/', $rutaCompleta);
-                $rutaCompleta = str_replace('/inicio.php', '', $rutaCompleta) . '.php';
-                
-                // Verificar existencia
-                if (file_exists($rutaCompleta)) {
+                // Obtener ruta relativa desde el modelo (ej: "views/modules/inicio.php")
+                $rutaVista = $modelo->enlacesPaginas($accion, $carpeta);
+
+                // Construir ruta absoluta de forma segura
+                $rutaCompleta = $this->construirRutaSegura($rutaVista);
+
+                if ($rutaCompleta && file_exists($rutaCompleta)) {
                     include_once $rutaCompleta;
                 } else {
-                    // Intentar con ruta alternativa
-                    $rutaAlternativa = __DIR__ . '/../views/' . $enlace . '.php';
-                    if (file_exists($rutaAlternativa)) {
-                        include_once $rutaAlternativa;
-                    } else {
-                        echo "Error: No existe la vista: " . $rutaCompleta;
-                    }
+                    // Fallback a enrutamiento simple si la ruta no existe
+                    $this->enrutamientoSimple($accion);
                 }
             } else {
-                // Si no existe el modelo, usar enrutamiento simple
-                $this->enrutamientoSimple($enlace);
+                // Si no hay modelo, usar enrutamiento simple
+                $this->enrutamientoSimple($accion);
             }
         } catch (Exception $e) {
-            echo "Error: " . $e->getMessage();
+            // En producción, registra el error y muestra una página genérica
+            error_log('Error en enlacesPaginasControlador: ' . $e->getMessage());
+            $this->mostrarError('Ha ocurrido un error interno.');
         }
     }
-    
+
     /**
-     * Manejador especial para las acciones de traslados
+     * Construye una ruta absoluta segura a partir de una ruta relativa.
+     * Evita salir del directorio raíz de la aplicación.
+     *
+     * @param string $rutaRelativa Ruta relativa (ej: "views/modules/inicio.php")
+     * @return string|false Ruta absoluta si es segura, false en caso contrario
      */
-    private function manejadorTraslados($accion)
+    private function construirRutaSegura($rutaRelativa)
     {
-        // Incluir el controlador de traslados
-        $trasladoControllerPath = __DIR__ . '/TrasladoController.php';
-        
-        if (file_exists($trasladoControllerPath)) {
-            require_once $trasladoControllerPath;
-            
-            if (class_exists('TrasladoController')) {
-                $trasladoController = new TrasladoController();
-                
-                switch($accion) {
-                    case 'traslado_form':
-                        $trasladoController->mostrarFormulario();
-                        break;
-                    case 'procesar_traslado':
-                        $trasladoController->registrarTraslado();
-                        break;
-                    case 'ver_traslados':
-                        $trasladoController->verTraslados();
-                        break;
-                    case 'obtener_internos_ajax':
-                        $trasladoController->obtenerInternosAjax();
-                        break;
-                }
-            } else {
-                echo "Error: No se encontró la clase TrasladoController";
-            }
+        // Definir la raíz del proyecto (ajusta según tu estructura)
+        $raizProyecto = realpath(__DIR__ . '/../'); // Sube un nivel desde controllers/
+
+        // Limpiar posibles intentos de salida del directorio
+        $rutaRelativa = str_replace(['../', '..\\'], '', $rutaRelativa);
+        // Eliminar caracteres no permitidos (mantener letras, números, guiones, puntos, barras)
+        $rutaRelativa = preg_replace('/[^a-zA-Z0-9_\-\.\/]/', '', $rutaRelativa);
+
+        $rutaAbsoluta = $raizProyecto . '/' . ltrim($rutaRelativa, '/');
+
+        // Verificar que la ruta resultante está dentro de la raíz
+        $realRuta = realpath($rutaAbsoluta);
+        if ($realRuta && strpos($realRuta, $raizProyecto) === 0) {
+            return $realRuta;
+        }
+
+        return false;
+    }
+
+    /**
+     * Enrutamiento simple para casos donde no se use el modelo
+     */
+    private function enrutamientoSimple($accion)
+    {
+        // Mapa de acciones a rutas relativas (desde la raíz del proyecto)
+        $mapaRutas = [
+            'fundaciones'        => 'Fundaciones.php',
+            'redes'              => 'Redes_de_apoyo.php',
+            'registro'           => 'views/modules/login/registro.php',
+            'login'              => 'views/modules/login/login.php',
+            'registrar_fundacion' => 'views/modules/fundaciones/RegistrarFundacion.php',
+        ];
+
+        if (isset($mapaRutas[$accion])) {
+            $rutaRelativa = $mapaRutas[$accion];
         } else {
-            echo "Error: No existe el controlador de traslados";
+            $rutaRelativa = 'inicio.php'; // Acción por defecto
+        }
+
+        $rutaCompleta = $this->construirRutaSegura($rutaRelativa);
+        if ($rutaCompleta && file_exists($rutaCompleta)) {
+            include_once $rutaCompleta;
+        } else {
+            $this->mostrarError("No se encontró la vista para la acción '$accion'.");
         }
     }
-    
+
     /**
-     * Enrutamiento simple por si no existe el modelo
+     * Muestra un mensaje de error al usuario (podrías personalizarlo)
      */
-    private function enrutamientoSimple($enlace)
+    private function mostrarError($mensaje)
     {
-        $basePath = __DIR__ . '/../';
-        
-        switch($enlace) {
-            case 'fundaciones':
-                $ruta = $basePath . "Fundaciones.php";
-                break;
-            case 'redes':
-                $ruta = $basePath . "Redes_de_apoyo.php";
-                break;
-            case 'registro':
-                $ruta = $basePath . "views/modules/login/registro.php";
-                break;
-            case 'login':
-                $ruta = $basePath . "views/modules/login/login.php";
-                break;
-            case 'registrar_fundacion':
-                $ruta = $basePath . "views/modules/fundaciones/RegistrarFundacion.php";
-                break;
-            default:
-                $ruta = $basePath . "inicio.php";
-        }
-        
-        if (file_exists($ruta)) {
-            include_once $ruta;
-        } else {
-            echo "Error: No existe la vista para la acción '$enlace'";
-        }
+        // En un entorno real podrías cargar una vista de error
+        echo "<div style='color: red; font-weight: bold;'>Error: $mensaje</div>";
     }
 }
-?>

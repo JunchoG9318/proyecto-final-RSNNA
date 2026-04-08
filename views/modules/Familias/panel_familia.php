@@ -1,15 +1,23 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 session_start();
-
+ 
+// Evitar caché en páginas protegidas
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("Expires: Sat, 01 Jan 2000 00:00:00 GMT");
+ 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['usuario_tipo'] != 'familia') {
     header("Location: " . BASE_URL . "views/modules/login/login.php");
     exit();
 }
-
+ 
 include("../../../header.php");
 ?>
-
+ 
 <div class="container-fluid py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
@@ -30,7 +38,7 @@ include("../../../header.php");
             </a>
         </div>
     </div>
-
+ 
     <div class="row mb-4">
         <div class="col-md-8">
             <div class="alert alert-success mb-0">
@@ -44,7 +52,7 @@ include("../../../header.php");
                 </p>
             </div>
         </div>
-
+ 
         <div class="col-md-4">
             <div class="bg-success bg-opacity-10 rounded-4 p-3 text-center h-100 d-flex align-items-center justify-content-center">
                 <div>
@@ -56,7 +64,7 @@ include("../../../header.php");
             </div>
         </div>
     </div>
-
+ 
     <div class="row g-4">
         <!-- Mis Familiares -->
         <div class="col-md-4">
@@ -73,7 +81,7 @@ include("../../../header.php");
                 </div>
             </div>
         </div>
-
+ 
         <!-- Información Personal -->
         <div class="col-md-4">
             <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
@@ -89,62 +97,49 @@ include("../../../header.php");
                 </div>
             </div>
         </div>
-
-        <!-- Consultas -->
+ 
         <!-- Consultas -->
         <div class="col-md-4">
             <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
                 <div class="card-body text-center p-4">
-
-
                     <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
                         <i class="bi bi-search text-primary fs-1"></i>
                     </div>
-
-
                     <h4 class="fw-bold mb-2">Consultas</h4>
-
-
                     <p class="text-muted mb-4">
                         Consultar información del hijo y la fundación
                     </p>
-
-
                     <a href="<?php echo BASE_URL; ?>views/modules/Familias/imprimir_consulta.php"
                         class="btn btn-primary rounded-pill px-4">
                         <i class="bi bi-arrow-right-circle me-2"></i>Ir a Consultas
                     </a>
-
-
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-
+ 
 <style>
     .hover-card {
         transition: all 0.3s ease;
     }
-
+ 
     .hover-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
     }
-
+ 
     .bg-success {
         background-color: #006341 !important;
     }
-
+ 
     .bg-success.bg-opacity-10 {
         background-color: rgba(0, 99, 65, 0.1) !important;
     }
-
+ 
     .text-success {
         color: #006341 !important;
     }
 </style>
-
-
+ 
 <?php include("../../../footer.php"); ?>

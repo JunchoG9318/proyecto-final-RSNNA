@@ -1,5 +1,7 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
@@ -76,10 +78,10 @@ include("../../../header.php");
             <i class="bi bi-list-columns me-2"></i>Registros Familiares
         </h2>
         <div>
-            <a href="registro_familiar.php" class="btn btn-success me-2">
+            <a href="<?php echo BASE_URL; ?>views/modules/Familias/registro_familiar.php" class="btn btn-success me-2">
                 <i class="bi bi-plus-circle me-2"></i>Nuevo Registro
             </a>
-            <a href="panel_familia.php" class="btn btn-outline-secondary">
+            <a href="<?php echo BASE_URL; ?>views/modules/Familias/panel_familia.php" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left me-2"></i>Volver
             </a>
         </div>
@@ -115,7 +117,7 @@ include("../../../header.php");
                            value="<?php echo htmlspecialchars($busqueda); ?>">
                     <button type="submit" class="btn btn-light btn-sm px-3"><i class="bi bi-search"></i></button>
                     <?php if ($busqueda): ?>
-                    <a href="listado_registros_familiares.php" class="btn btn-outline-light btn-sm"><i class="bi bi-x-lg"></i></a>
+                    <a href="<?php echo BASE_URL; ?>views/modules/Familias/listado_registros_familiares.php" class="btn btn-outline-light btn-sm"><i class="bi bi-x-lg"></i></a>
                     <?php endif; ?>
                 </form>
             </div>
@@ -176,12 +178,12 @@ include("../../../header.php");
                             </td>
                             <td class="text-center">
                                 <div class="d-flex gap-1 justify-content-center">
-                                    <a href="ver_registro_familiar.php?id=<?php echo $row['id']; ?>"
+                                    <a href="<?php echo BASE_URL; ?>views/modules/Familias/ver_registro_familiar.php?id=<?php echo $row['id']; ?>"
                                        class="btn btn-sm btn-outline-info" title="Ver detalles">
                                         <i class="bi bi-eye"></i>
                                     </a>
                                     <?php if ($usuario_tipo !== 'icbf'): ?>
-                                    <a href="editar_registro_familiar.php?id=<?php echo $row['id']; ?>"
+                                    <a href="<?php echo BASE_URL; ?>views/modules/Familias/editar_registro_familiar.php?id=<?php echo $row['id']; ?>"
                                        class="btn btn-sm btn-outline-warning" title="Editar">
                                         <i class="bi bi-pencil"></i>
                                     </a>
@@ -223,7 +225,7 @@ include("../../../header.php");
                 <?php else: ?>
                     No hay registros familiares.
                     <div class="mt-3">
-                        <a href="registro_familiar.php" class="btn btn-success">
+                        <a href="<?php echo BASE_URL; ?>views/modules/Familias/registro_familiar.php" class="btn btn-success">
                             <i class="bi bi-plus-circle me-1"></i>Crear primer registro
                         </a>
                     </div>
@@ -256,8 +258,8 @@ include("../../../header.php");
     </div>
 </div>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="css/bootstrap-icons.min.css">
+<script src="js/bootstrap.bundle.min.js"></script>
 <script>
 function confirmarEliminar(id, nombre) {
     document.getElementById('nombreEliminar').textContent = nombre;

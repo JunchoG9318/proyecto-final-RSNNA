@@ -1,6 +1,6 @@
 <?php
 if (!defined('BASE_URL')) {
-    define("BASE_URL", "http://localhost/proyectoclon/RSNNA-P.P/");
+    define('BASE_URL', 'http://localhost/RSNNA/');
 }
 ?>
 
@@ -15,7 +15,7 @@ if (!defined('BASE_URL')) {
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -29,10 +29,10 @@ if (!defined('BASE_URL')) {
                 <a class="navbar-brand d-flex align-items-center" href="<?php echo BASE_URL; ?>inicio.php">
                     <div class="bg-white bg-opacity-25 rounded-3 p-2 me-3">
                         <img src="<?php echo BASE_URL; ?>imagenes/logo.png"
-                            width="200"
-                            height="auto"
-                            class="img-fluid"
-                            alt="ICBF Colombia">
+                             width="200"
+                             height="auto"
+                             class="img-fluid"
+                             alt="RSNNA">
                     </div>
                     <div>
                         <span class="fw-bold fs-4 d-block">RSNNA</span>
@@ -52,7 +52,6 @@ if (!defined('BASE_URL')) {
 
                 <!-- CONTENIDO DEL MENÚ -->
                 <div class="collapse navbar-collapse" id="menuNavbar">
-                    <!-- MENÚ CENTRAL - Diseño mejorado -->
                     <!-- MENÚ CENTRAL - Diseño mejorado -->
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <li class="nav-item mx-1">
@@ -78,7 +77,6 @@ if (!defined('BASE_URL')) {
                     </ul>
 
                     <!-- BOTONES DE ACCIÓN DERECHA - Mejorados -->
-                    <!-- BOTONES DE ACCIÓN DERECHA - Mejorados -->
                     <div class="d-flex flex-wrap gap-2">
                         <!-- Botón Iniciar Sesión -->
                         <a href="<?php echo BASE_URL; ?>views/modules/login/login.php"
@@ -87,7 +85,7 @@ if (!defined('BASE_URL')) {
                             <span>INICIAR SESIÓN</span>
                         </a>
 
-                        <!-- Botón Registrarse con estilo destacado - CORREGIDO -->
+                        <!-- Botón Registrarse con estilo destacado -->
                         <a href="<?php echo BASE_URL; ?>views/modules/login/registro.php"
                             class="btn btn-warning px-4 py-2 rounded-pill d-flex align-items-center text-dark fw-bold hover-scale"
                             style="background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%); border: none;">

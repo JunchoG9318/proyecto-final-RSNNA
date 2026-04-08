@@ -1,5 +1,5 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+define("BASE_URL", "http://localhost/RSNNA/");
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
@@ -7,26 +7,38 @@ if (!isset($_SESSION['usuario_id'])) {
     exit();
 }
 
+ 
+// Evitar caché en páginas protegidas
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("Expires: Sat, 01 Jan 2000 00:00:00 GMT");
+ 
+if (!isset($_SESSION['usuario_id'])) {
+    header("Location: " . BASE_URL . "views/modules/login/login.php");
+    exit();
+}
+ 
 include("../../../header.php");
 include("../../../config/conexion.php");
-
+ 
 // Obtener información del usuario logueado
 $usuario_id = $_SESSION['usuario_id'];
 $usuario_tipo = $_SESSION['usuario_tipo'];
 $usuario_nombre = $_SESSION['usuario_nombre'];
 $usuario_correo = $_SESSION['usuario_correo'];
-
+ 
 // Variable para almacenar la fundación del usuario (INICIALIZADA)
 $fundacion = null;
 $fundacion_id = null;
-
+ 
 // Si el usuario es de tipo fundación, buscar su fundación asociada
 if ($usuario_tipo == 'fundacion') {
     // Intentar obtener la fundación del usuario - INCLUIR ESTADO EXPLÍCITAMENTE
     // Primero intentar por nombre
     $query_fundacion = "SELECT id, nombre, nit, estado FROM fundaciones WHERE nombre LIKE '%$usuario_nombre%' LIMIT 1";
     $result_fundacion = mysqli_query($conexion, $query_fundacion);
-
+ 
     if ($result_fundacion && mysqli_num_rows($result_fundacion) > 0) {
         $fundacion = mysqli_fetch_assoc($result_fundacion);
         $fundacion_id = $fundacion['id'];
@@ -41,21 +53,21 @@ if ($usuario_tipo == 'fundacion') {
         }
     }
 }
-
+ 
 // Determinar el título y tipo de usuario para mostrar
 $titulo_panel = ($usuario_tipo == 'icbf') ? 'Panel Funcionario ICBF' : 'Panel de Fundación';
 $icono_panel = ($usuario_tipo == 'icbf') ? 'bi-person-badge' : 'bi-people-fill';
 $tipo_usuario_texto = ($usuario_tipo == 'icbf') ? 'funcionario ICBF' : 'fundación';
 $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
 ?>
-
+ 
 <!-- Bootstrap Icons - MOVIDO AL INICIO PARA ASEGURAR QUE CARGUE -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+ 
 <div class="container-fluid py-4">
     <div class="row">
         <div class="col-12">
-
+ 
             <!-- Identificación de usuario y botón cerrar sesión (COMO EN LA IMAGEN) -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
@@ -72,20 +84,20 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     <div class="text-end">
                         <div class="fw-bold"><?php echo date('d/m/Y'); ?></div>
                     </div>
-
+ 
                     <!-- TIPO DE USUARIO (como en la imagen) -->
                     <div class="text-end">
                         <div class="small text-muted">Tipo de usuario</div>
                         <div class="fw-bold text-success"><?php echo strtoupper($usuario_tipo); ?></div>
                     </div>
-
+ 
                     <!-- BOTÓN CERRAR SESIÓN -->
                     <a href="<?php echo BASE_URL; ?>views/modules/login/logout.php" class="btn btn-outline-danger">
                         <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
                     </a>
                 </div>
             </div>
-
+ 
             <!-- Mensaje de bienvenida mejorado con estadísticas (ADAPTADO) -->
             <div class="row mb-4">
                 <div class="col-md-12">
@@ -101,7 +113,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     </div>
                 </div>
             </div>
-
+ 
             <!-- ===== NUEVA TARJETA INFORMATIVA CON VENTANA EMERGENTE ===== -->
             <div class="row mb-4">
                 <div class="col-md-12">
@@ -125,7 +137,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     </div>
                 </div>
             </div>
-
+ 
             <!-- MODAL - VENTANA EMERGENTE CON LA GUÍA DEL PANEL -->
             <div class="modal fade" id="modalGuiaPanel" tabindex="-1" aria-labelledby="modalGuiaPanelLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -143,7 +155,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                                 <i class="bi bi-info-circle-fill me-2"></i>
                                 Este panel te permite gestionar toda la información relacionada con la fundación y los internos. A continuación, te explicamos cada sección:
                             </div>
-
+ 
                             <!-- Tarjetas de funcionalidades - CON ICONOS MEJORADOS -->
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
@@ -225,7 +237,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <!-- Consejos adicionales -->
                             <div class="bg-light p-3 rounded-3">
                                 <h6 class="fw-bold mb-2"><i class="bi bi-star-fill text-warning me-2"></i>Consejos útiles:</h6>
@@ -245,12 +257,12 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Tarjetas de acciones principales (TODAS DEL MISMO TAMAÑO) -->
             <!-- Primera fila de tarjetas - 3 por fila -->
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
-
-                <!-- Tarjeta 1: Registrar información personal - CON NUEVOS ICONOS -->
+ 
+                <!-- Tarjeta 1: Registrar información personal -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
                         <div class="card-body text-center p-4 d-flex flex-column">
@@ -269,8 +281,8 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
-                <!-- Tarjeta 2: Registro de Interno - CON NUEVOS ICONOS -->
+ 
+                <!-- Tarjeta 2: Registro de Interno -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
                         <div class="card-body text-center p-4 d-flex flex-column">
@@ -288,7 +300,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
+ 
                 <!-- Tarjeta 3: Información de la Fundación -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
@@ -307,11 +319,11 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Segunda fila de tarjetas - 3 por fila -->
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
-
-                <!-- Tarjeta 4: Consultar Interno - CON NUEVOS ICONOS -->
+ 
+                <!-- Tarjeta 4: Consultar Interno -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
                         <div class="card-body text-center p-4 d-flex flex-column">
@@ -329,7 +341,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
+ 
                 <!-- Tarjeta 5: Reporte Internos -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card">
@@ -347,7 +359,7 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
+ 
                 <!-- Tarjeta 6: Próximamente -->
                 <div class="col">
                     <div class="card border-0 shadow-lg rounded-4 h-100 hover-card opacity-50">
@@ -366,17 +378,16 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     </div>
                 </div>
             </div>
-
+ 
             <!-- Mensaje informativo -->
             <div class="alert alert-info mb-4">
                 <i class="bi bi-info-circle-fill me-2"></i>
                 Reporte detallado de internos agrupados por fundación. Aquí puedes ver la distribución de internos en cada fundación.
             </div>
-
+ 
             <?php
             // CONSULTA MODIFICADA - Filtrar por fundación del usuario si es necesario
             if ($usuario_tipo == 'fundacion' && $fundacion_id) {
-                // Mostrar solo la fundación del usuario - INCLUIR ESTADO
                 $query = "
                     SELECT 
                         f.id,
@@ -393,7 +404,6 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     ORDER BY total_internos DESC
                 ";
             } else {
-                // Mostrar todas las fundaciones (para ICBF o si no hay fundación específica)
                 $query = "
                     SELECT 
                         f.id,
@@ -409,15 +419,14 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                     ORDER BY total_internos DESC
                 ";
             }
-
+ 
             $result = mysqli_query($conexion, $query);
-
+ 
             if (!$result) {
                 echo '<div class="alert alert-danger">Error en la consulta: ' . mysqli_error($conexion) . '</div>';
             } else {
                 $total_fundaciones = mysqli_num_rows($result);
-
-                // Calcular total general de internos según el tipo de usuario
+ 
                 if ($usuario_tipo == 'fundacion' && $fundacion_id && isset($fundacion['nombre'])) {
                     $query_total = "SELECT COUNT(*) as total FROM ingresos_fundacion WHERE fundacion_nombre = '" . mysqli_real_escape_string($conexion, $fundacion['nombre']) . "'";
                 } else {
@@ -426,19 +435,17 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                 $result_total = mysqli_query($conexion, $query_total);
                 $total_internos_general = $result_total ? mysqli_fetch_assoc($result_total)['total'] : 0;
             ?>
-
-                <!-- Resumen - TARJETA CORREGIDA con verificaciones de estado -->
+ 
+                <!-- Resumen -->
                 <div class="row g-4 mb-4">
                     <div class="col-md-4">
                         <?php
-                        // Determinar el color de fondo según el estado
                         $estado_fundacion = isset($fundacion) && isset($fundacion['estado']) ? $fundacion['estado'] : null;
-                        $color_fondo = '#006341'; // Verde por defecto (activa)
-                        
+                        $color_fondo = '#006341';
                         if ($estado_fundacion === null) {
-                            $color_fondo = '#6c757d'; // Gris si no disponible
+                            $color_fondo = '#6c757d';
                         } elseif ($estado_fundacion == 0) {
-                            $color_fondo = '#dc3545'; // Rojo si inactiva
+                            $color_fondo = '#dc3545';
                         }
                         ?>
                         <div class="card text-white shadow-lg border-0 rounded-4" style="background-color: <?php echo $color_fondo; ?> !important;">
@@ -510,8 +517,8 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
-                <!-- TABLA DE RESULTADOS MODIFICADA - Incluye estado -->
+ 
+                <!-- TABLA DE RESULTADOS -->
                 <div class="card border-0 shadow-lg rounded-4">
                     <div class="card-header bg-success text-white py-3 border-0">
                         <h5 class="mb-0 fw-bold">
@@ -539,19 +546,13 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                                     if (isset($result) && mysqli_num_rows($result) > 0):
                                         $contador = 1;
                                         while ($row = mysqli_fetch_assoc($result)):
-                                            // Calcular porcentaje correctamente
                                             $porcentaje = $total_internos_general > 0
                                                 ? round(($row['total_internos'] / $total_internos_general) * 100, 1)
                                                 : 0;
-                                            
-                                            // Determinar badge de estado
-                                            $estado_badge = '';
                                             if (isset($row['estado'])) {
-                                                if ($row['estado'] == 1) {
-                                                    $estado_badge = '<span class="badge bg-success">Activa</span>';
-                                                } else {
-                                                    $estado_badge = '<span class="badge bg-danger">Inactiva</span>';
-                                                }
+                                                $estado_badge = $row['estado'] == 1
+                                                    ? '<span class="badge bg-success">Activa</span>'
+                                                    : '<span class="badge bg-danger">Inactiva</span>';
                                             } else {
                                                 $estado_badge = '<span class="badge bg-secondary">No definido</span>';
                                             }
@@ -594,7 +595,6 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                                             </tr>
                                         <?php
                                         endwhile;
-
                                     else:
                                         ?>
                                         <tr>
@@ -623,74 +623,57 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
                         </div>
                     </div>
                 </div>
-
+ 
             <?php } ?>
-
+ 
         </div>
     </div>
 </div>
-
+ 
 <!-- Estilos personalizados -->
 <style>
     .hover-card {
         transition: all 0.3s ease;
         height: 100%;
     }
-
     .hover-card:hover {
         transform: translateY(-10px);
         box-shadow: 0 20px 30px rgba(0, 99, 65, 0.2) !important;
     }
-
     .bg-success {
         background-color: #006341 !important;
     }
-
     .bg-info {
         background-color: #0dcaf0 !important;
     }
-
     .bg-secondary {
         background-color: #6c757d !important;
     }
-
     .btn-info {
         background-color: #0dcaf0;
         border-color: #0dcaf0;
         color: #000;
     }
-
     .btn-info:hover {
         background-color: #31d2f2;
         border-color: #25cff2;
         color: #000;
     }
-
     .btn-secondary {
         background-color: #6c757d;
         border-color: #6c757d;
         color: #fff;
     }
-
     .btn-secondary:hover {
         background-color: #5c636a;
         border-color: #565e64;
     }
-
     .card-body {
         display: flex;
         flex-direction: column;
     }
-
-    .flex-grow-1 {
-        flex-grow: 1;
-    }
-
-    .mt-auto {
-        margin-top: auto;
-    }
-
-    /* Asegurar que el texto de los badges sea blanco */
+    .flex-grow-1 { flex-grow: 1; }
+    .mt-auto { margin-top: auto; }
     .badge.bg-success.text-white,
     .badge.bg-info.text-white,
     .badge.bg-warning.text-white,
@@ -698,8 +681,6 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
     .badge.bg-secondary.text-white {
         color: #ffffff !important;
     }
-
-    /* Asegurar que el texto de los contadores en tarjetas sea blanco */
     .card.bg-success .card-body .fw-bold,
     .card.bg-primary .card-body .fw-bold,
     .card.bg-warning .card-body .fw-bold,
@@ -711,18 +692,15 @@ $icono_tipo = ($usuario_tipo == 'icbf') ? 'bi-building' : 'bi-tree';
     .card.bg-warning .card-body h4 {
         color: #ffffff !important;
     }
-
-    /* Estilo para el modal */
     .modal-header.bg-info {
         background-color: #0dcaf0 !important;
     }
-
     .btn-close-white {
         filter: brightness(0) invert(1);
     }
 </style>
-
+ 
 <!-- Bootstrap JS (necesario para el modal) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+ 
 <?php include("../../../footer.php"); ?>

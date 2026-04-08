@@ -1,13 +1,12 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 ?>
 <?php
 include("header.php");
 ?>
-<!DOCTYPE html>
-<html lang="es">
 
-<body class="bg-light">
     <div class="container-fluid py-4">
         <!-- Banner de título -->
         <div class="row mb-5">
@@ -616,10 +615,8 @@ include("header.php");
     </style>
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Script para agregar nuevas tarjetas con imágenes (MODIFICADO) -->
     <script>
@@ -787,9 +784,7 @@ include("header.php");
         })
     </script>
 
-</body>
 
-</html>
 
 <br />
 <?php include("footer.php"); ?>

@@ -6,7 +6,7 @@ class EnlacesPaginasModelo
     private $paginasPermitidas = [
 
         // Módulo Principal
-        'inicio' => 'RSNNA-P.P/inicio.php',
+        'inicio' => 'RSNNA/inicio.php',
         'dashboard' => 'modules/Navegacion/dashboard.php',
 
         // Módulo Login
@@ -45,7 +45,8 @@ class EnlacesPaginasModelo
         'informacion_interna_fami' => 'modules/Familias/informacion_interna_fami.php',
         'informacion_labor_fami' => 'modules/Familias/informacion_labor_fami.php',
         'registro_familiar' => 'modules/Familias/registro_familiar.php',
-        'panel_familia' => 'modules/Familias/panel_familia.php',
+        'panel_familia' => 'modules/Familias/panel_familia.php',.
+        
 
               
 

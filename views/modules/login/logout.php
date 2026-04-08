@@ -1,6 +1,17 @@
 <?php
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 session_start();
+session_unset();
 session_destroy();
-header("Location: login.php?logout=1");
+ 
+// Evitar que el navegador guarde en caché páginas protegidas
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+header("Expires: Sat, 01 Jan 2000 00:00:00 GMT");
+ 
+header("Location: " . BASE_URL . "inicio.php");
 exit();
 ?>

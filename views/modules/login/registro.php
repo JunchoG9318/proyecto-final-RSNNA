@@ -1,5 +1,7 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 include("../../../header.php");
 ?>
 
@@ -26,7 +28,7 @@ include("../../../header.php");
                     <!-- Descripción principal -->
                     <div class="bg-light p-4 rounded-4 mb-4 border-start border-success border-4">
                         <p class="mb-0 text-secondary fst-italic">
-                            <i class="bi bi-quote text-success fs-4 me-2"></i>
+                            <i class="bi bi-quote  fs-4 me-2"></i>
                             Este sistema está diseñado para garantizar la protección integral
                             de los NNA mediante un trabajo coordinado entre el ICBF,
                             fundaciones aliadas y las familias.
@@ -35,7 +37,7 @@ include("../../../header.php");
 
                     <!-- Cards: ¿Quiénes participan? -->
                     <h5 class="fw-bold text-dark mb-3">
-                        <i class="bi bi-people-fill text-success me-2"></i>¿Quiénes participan?
+                        <i class="bi bi-people-fill  me-2"></i>¿Quiénes participan?
                     </h5>
 
                     <div class="row g-3 mb-4">
@@ -44,7 +46,7 @@ include("../../../header.php");
                             <div class="card h-100 border-0 shadow-sm">
                                 <div class="card-body text-center p-3">
                                     <div class="bg-success bg-opacity-10 rounded-circle p-2 d-inline-block mb-2">
-                                        <i class="bi bi-building text-success fs-4"></i>
+                                        <i class="bi bi-building  fs-4"></i>
                                     </div>
                                     <h6 class="fw-bold mb-1">ICBF</h6>
                                     <small class="text-muted d-block">Funcionarios del ICBF</small>
@@ -57,7 +59,7 @@ include("../../../header.php");
                             <div class="card h-100 border-0 shadow-sm">
                                 <div class="card-body text-center p-3">
                                     <div class="bg-success bg-opacity-10 rounded-circle p-2 d-inline-block mb-2">
-                                        <i class="bi bi-tree text-success fs-4"></i>
+                                        <i class="bi bi-tree fs-4"></i>
                                     </div>
                                     <h6 class="fw-bold mb-1">Fundaciones</h6>
                                     <small class="text-muted d-block">Entidades aliadas</small>
@@ -70,7 +72,7 @@ include("../../../header.php");
                             <div class="card h-100 border-0 shadow-sm">
                                 <div class="card-body text-center p-3">
                                     <div class="bg-success bg-opacity-10 rounded-circle p-2 d-inline-block mb-2">
-                                        <i class="bi bi-people text-success fs-4"></i>
+                                        <i class="bi bi-people  fs-4"></i>
                                     </div>
                                     <h6 class="fw-bold mb-1">Familias</h6>
                                     <small class="text-muted d-block">Acudientes</small>
@@ -81,14 +83,14 @@ include("../../../header.php");
 
                     <!-- Beneficios del sistema -->
                     <h5 class="fw-bold text-dark mb-3">
-                        <i class="bi bi-star-fill text-success me-2"></i>Recomendaciones
+                        <i class="bi bi-star-fill me-2"></i>Recomendaciones
                     </h5>
 
                     <div class="d-flex flex-column gap-3 mb-4">
                         <!-- Beneficio 1 -->
                         <div class="d-flex align-items-center">
                             <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
-                                <i class="bi bi-check-lg text-success"></i>
+                                <i class="bi bi-check-lg s"></i>
                             </div>
                             <div>
                                 <span class="fw-semibold d-block">Si eres funcionario de alguna fundacion</span>
@@ -99,7 +101,7 @@ include("../../../header.php");
                         <!-- Beneficio 2 -->
                         <div class="d-flex align-items-center">
                             <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
-                                <i class="bi bi-check-lg text-success"></i>
+                                <i class="bi bi-check-lg "></i>
                             </div>
                             <div>
                                 <span class="fw-semibold d-block">Eres padre, madre, pariente o representante legal de familia</span>
@@ -110,7 +112,7 @@ include("../../../header.php");
                         <!-- Beneficio 3 -->
                         <div class="d-flex align-items-center">
                             <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
-                                <i class="bi bi-check-lg text-success"></i>
+                                <i class="bi bi-check-lg "></i>
                             </div>
                             <div>
                                 <span class="fw-semibold d-block">Protección de datos</span>
@@ -121,7 +123,7 @@ include("../../../header.php");
 
                     <!-- Mensaje motivacional -->
                     <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
-                        <i class="bi bi-heart-fill text-success me-2"></i>
+                        <i class="bi bi-heart-fill  me-2"></i>
                         <span class="text-dark">"Trabajando juntos por el bienestar de la niñez"</span>
                     </div>
                 </div>
@@ -129,7 +131,7 @@ include("../../../header.php");
                 <!-- Pie de tarjeta -->
                 <div class="card-footer bg-light py-3 text-center border-0">
                     <small class="text-muted">
-                        <i class="bi bi-shield-check text-success me-1"></i>
+                        <i class="bi bi-shield-check  me-1"></i>
                         Sistema certificado ICBF - 2025
                     </small>
                 </div>

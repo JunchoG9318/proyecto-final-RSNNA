@@ -6,7 +6,9 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 include("..//..//header.php");
 ?>
 

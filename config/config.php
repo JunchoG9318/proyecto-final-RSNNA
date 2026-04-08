@@ -9,4 +9,4 @@ define('VIEWS_PATH', BASE_PATH . 'views' . DIRECTORY_SEPARATOR);
 
 // URL base del proyecto (para enlaces web)
 // Ajusta esto a tu URL local (ej: http://localhost/RSNNA-P.P/)
-define('BASE_URL', 'http://localhost/proyectoclon/RSNNA-P.P/');
+define('BASE_URL', 'http://localhost/proyectoclon/RSNNA/');

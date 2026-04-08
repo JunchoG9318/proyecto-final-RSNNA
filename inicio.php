@@ -1,6 +1,6 @@
 <?php
 if (!defined('BASE_URL')) {
-    define('BASE_URL', '/proyectoclon/RSNNA-P.P/');
+    define('BASE_URL', 'http://localhost/RSNNA/');
 }
 
 // Incluir conexión a la base de datos UNA SOLA VEZ y al principio
@@ -9,21 +9,9 @@ include(__DIR__ . '/config/conexion.php');
 // Incluir header después de la conexión
 include("header.php");
 ?>
-<!DOCTYPE html>
-<html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenido al Sistema RSNNA</title>
 
-    <!-- CSS locales -->
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/bootstrap.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/flatpickr.min.css">
-</head>
 
-<body class="bg-light">
     <div class="container-fluid py-2">
         <div class="container py-3">
             <div class="row justify-content-center">
@@ -424,10 +412,5 @@ include("header.php");
         actualizarHoraFecha();
     </script>
 
-    <!-- Scripts locales -->
-    <script src="<?php echo BASE_URL; ?>js/bootstrap.bundle.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>js/flatpickr.min.js"></script>
-</body>
 
-</html>
 <?php include("footer.php"); ?>

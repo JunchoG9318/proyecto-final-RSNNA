@@ -1,6 +1,6 @@
 <?php
 if (!defined('BASE_URL')) {
-    define('BASE_URL', 'http://localhost/proyectoclon/RSNNA-P.P/');
+    define('BASE_URL', 'http://localhost/RSNNA/');
 }
 ?>
 <!DOCTYPE html>

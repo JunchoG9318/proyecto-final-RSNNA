@@ -1,10 +1,24 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+if (!defined('BASE_URL')) {
+    define('BASE_URL', 'http://localhost/RSNNA/');
+}
 session_start();
 
-// Si ya está logueado, redirigir al dashboard
+// ✅ Corrección - redirige según el rol guardado en sesión
 if (isset($_SESSION['usuario_id'])) {
-    header("Location: " . BASE_URL . "views/modules/Navegacion/dashboard.php");
+    switch ($_SESSION['usuario_tipo']) {
+        case 'icbf':
+            header("Location: " . BASE_URL . "views/modules/ICBF/panel_icbf.php");
+            break;
+        case 'fundacion':
+            header("Location: " . BASE_URL . "views/modules/fundaciones/panel_fundacion.php");
+            break;
+        case 'familia':
+            header("Location: " . BASE_URL . "views/modules/Familias/panel_familia.php");
+            break;
+        default:
+            header("Location: " . BASE_URL . "views/modules/Navegacion/dashboard.php");
+    }
     exit();
 }
 

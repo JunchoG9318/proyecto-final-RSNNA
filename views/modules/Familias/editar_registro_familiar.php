@@ -1,5 +1,5 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+define("BASE_URL", "http://localhost/RSNNA/");
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
@@ -217,7 +217,7 @@ function val($r, $k)      { return htmlspecialchars($r[$k] ?? ''); }
             <span class="badge bg-white text-success px-3 py-2">
                 <i class="bi bi-calendar me-1"></i><?php echo date('d/m/Y'); ?>
             </span>
-            <a href="listado_registros_familiares.php" class="btn btn-light">
+            <a href="<?php echo BASE_URL; ?>listado_registros_familiares.php" class="btn btn-light">
                 <i class="bi bi-arrow-left me-1"></i>Volver al listado
             </a>
         </div>
@@ -469,7 +469,7 @@ function val($r, $k)      { return htmlspecialchars($r[$k] ?? ''); }
                         <i class="bi bi-shield-check text-success me-1"></i>Datos protegidos - Ley 1581 de 2012
                     </div>
                     <div class="d-flex gap-2">
-                        <a href="listado_registros_familiares.php" class="btn btn-outline-secondary px-4 py-2">
+                        <a href="<?php echo BASE_URL; ?>listado_registros_familiares.php" class="btn btn-outline-secondary px-4 py-2">
                             <i class="bi bi-x-circle me-2"></i>Cancelar
                         </a>
                         <button type="submit" class="btn btn-success px-4 py-2">

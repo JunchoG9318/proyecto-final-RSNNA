@@ -1,5 +1,5 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+define("BASE_URL", "http://localhost/RSNNA/");
 session_start();
 
 // Verificar que el usuario está logueado para cambiar contraseña

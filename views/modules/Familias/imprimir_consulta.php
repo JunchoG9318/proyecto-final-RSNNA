@@ -1,5 +1,5 @@
 <?php
-define("BASE_URL", "/proyectoclon/RSNNA-P.P/");
+define("BASE_URL", "http://localhost/RSNNA/");
 session_start();
 
 // ============================================
@@ -292,7 +292,7 @@ $total_registros = mysqli_num_rows($resultado);
                     <i class="bi bi-search"></i> Buscar
                 </button>
                 <?php if (!empty($busqueda)): ?>
-                    <a href="imprimir_consulta.php" class="buscador-limpiar">
+                    <a href="<?php echo BASE_URL; ?>views/modules/Familias/imprimir_consulta.php" class="buscador-limpiar">
                         <i class="bi bi-x-circle"></i> Limpiar
                     </a>
                 <?php endif; ?>
